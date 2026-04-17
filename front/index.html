@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>btc</title>
+</head>
+<body>
+    <h1>BTC</h1>
+    <div id="chatContent"></div>
+    <script>
+        const ws = new WebSocket('ws://localhost:8080');
+
+        ws.onmessage = (event) => {
+            try {
+                const message = JSON.parse(event.data);
+
+                if (message.type === 'btc_price') {
+                    const priceData = message.data.priceData;
+                    const content = document.getElementById('chatContent').innerHTML = `
+                        ${priceData.symbol}: ${priceData.price} USD
+                    `
+                }
+            } catch (error) {
+                console.log(error)
+            }
+        }
+
+        ws.onerror = (error) => {
+            console.log(error)
+        }
+    </script>
+    <script src="../backend/app.js" type="module"></script>
+</body>
+</html>
